@@ -1,6 +1,6 @@
 import logging
 
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 
 from .models import Letting
 
@@ -21,6 +21,7 @@ def letting(request, letting_id):
     """Affiche le détail d'une location identifiée par son id."""
     try:
         letting = Letting.objects.get(id=letting_id)
+        # letting = get_object_or_404(Letting, id=letting_id)
         logger.info(f"Consultation du letting id={letting_id}")
     except Letting.DoesNotExist:
         logger.error(f"Letting introuvable : id={letting_id}")
